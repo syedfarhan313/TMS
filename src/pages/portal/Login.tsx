@@ -30,8 +30,8 @@ export function Login() {
     campusId: string;
   }>();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('TMSSCHOOL1979@gmail.com');
-  const [password, setPassword] = useState('Star21700@');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const campus =
@@ -108,7 +108,7 @@ export function Login() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
-                    placeholder="Enter your email" />
+                    placeholder="Email manually enter karein" />
                   
                 </div>
               </div>
@@ -127,7 +127,7 @@ export function Login() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
-                    placeholder="Enter your password" />
+                    placeholder="Password manually enter karein" />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}

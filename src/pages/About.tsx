@@ -25,6 +25,48 @@ export function About() {
       </div>
 
       <div className="container mx-auto px-4 md:px-6">
+        <div className="mb-12">
+          <motion.div
+            initial={{
+              opacity: 0,
+              y: 18
+            }}
+            animate={{
+              opacity: 1,
+              y: 0
+            }}
+            transition={{
+              duration: 0.5
+            }}
+            className="max-w-4xl mx-auto rounded-[2rem] border border-primary-100 bg-white/95 shadow-lg p-8 md:p-12 text-center"
+            style={{
+              fontFamily: '"Noto Nastaliq Urdu", "Noto Naskh Arabic", serif'
+            }}>
+            <p className="text-xs font-bold tracking-[0.35em] text-primary-600 uppercase mb-4">
+              TMS Family
+            </p>
+            <h2 className="text-2xl md:text-4xl leading-[2.2] text-slate-900 mb-6">
+              TMS Family ke Founder Haji Fakhrul Islam (Late) thay. Woh Islamian
+              aur retired Army officer thay jo Dubai mein bhi khidmat anjaam
+              dete rahe.
+            </h2>
+            <div className="mx-auto max-w-3xl text-lg md:text-2xl leading-[2.2] text-slate-700 space-y-5">
+              <p>
+                Mera maqsad behtareen taleem ke sath behtareen ikhlaq aur
+                behtareen insaan banana hai.
+              </p>
+              <p>
+                Mera maqsad sirf paisa kamana nahi, balkeh ikhlaas aur achi
+                soch hasil karna hai.
+              </p>
+              <p>
+                Mera maqsad behtareen dunya ke sath behtareen akhirat bhi hasil
+                karna hai.
+              </p>
+            </div>
+          </motion.div>
+        </div>
+
         {/* Mission & Vision */}
         <div className="grid md:grid-cols-2 gap-8 mb-24">
           <motion.div
@@ -48,10 +90,9 @@ export function About() {
               Our Mission
             </h2>
             <p className="text-slate-600 text-lg leading-relaxed">
-              To provide complete education and strong character development. We
-              strive to create an environment where students excel academically
-              while developing strong moral values, discipline, and a sense of
-              responsibility towards society.
+              To provide complete education, strong character, and a respectful
+              learning environment where students can grow academically, morally,
+              and spiritually.
             </p>
           </motion.div>
 
@@ -79,10 +120,9 @@ export function About() {
               Our Vision
             </h2>
             <p className="text-slate-600 text-lg leading-relaxed">
-              To be a leading educational institution that produces well-rounded
-              individuals who are not only successful professionals but also
-              ethical, compassionate, and contributing members of the global
-              community.
+              To become a leading educational institution that shapes confident,
+              honest, and compassionate students who serve their families, their
+              community, and their faith.
             </p>
           </motion.div>
         </div>
@@ -107,34 +147,23 @@ export function About() {
 
               <div className="prose prose-lg text-slate-600 font-serif">
                 <p>
-                  Education plays a vital role in shaping the behavior and
-                  progress of a nation. At TMS, we are committed to nurturing
-                  students who are not only academically strong but morally
-                  upright, disciplined, and spiritually grounded. Our
-                  institution stands on the pillars of knowledge, character, and
-                  service to society.
+                  Education qaumon ki tarraqi aur akhlaq ki bunyaad hoti hai.
+                  TMS mein hum aise talaba tayyar karte hain jo ilm ke sath
+                  akhlaq, discipline, aur deen se bhi mazboot hon.
                 </p>
                 <p>
-                  Since our establishment in 1996, we have witnessed the
-                  transformative power of education. We believe that true
-                  learning goes beyond textbooks; it encompasses the development
-                  of critical thinking, empathy, and resilience. Our dedicated
-                  faculty works tirelessly to create an environment where every
-                  child feels valued and inspired to reach their full potential.
+                  Humara yaqeen hai ke taleem sirf kitabon tak mehdood nahi hoti.
+                  Asal taleem wo hai jo soch, mehnat, ehtaram aur zimmedari ko
+                  zindagi ka hissa banaye.
                 </p>
                 <p>
-                  We recognize that education is a collaborative effort between
-                  the school and the home. Good habits lead to success, and
-                  children learn best when parents and teachers work hand in
-                  hand. Cleanliness is half of faith, and we instill this
-                  principle in every aspect of our school life, teaching our
-                  students to respect themselves, their environment, and others.
+                  Parents aur teachers ka sath mil kar kaam karna bachon ki
+                  kamyabi ka raaz hai. Safai, ehtaram, aur ache aadab humari
+                  zindagi ka hissa hain.
                 </p>
                 <p>
-                  As we look to the future, our aim remains steadfast: to
-                  provide complete education and strong character. We invite you
-                  to join us on this journey of excellence, as we prepare the
-                  next generation to lead with wisdom and integrity.
+                  Humari koshish hai ke har bacha behtareen taleem, behtareen
+                  akhlaq, aur behtareen mustaqbil hasil kare.
                 </p>
               </div>
             </div>
