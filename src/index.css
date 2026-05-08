@@ -27,7 +27,22 @@
   }
 }
 @layer utilities {
-  .glass {
+.glass {
     @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm;
+  }
+
+  .about-ticker {
+    display: inline-block;
+    padding-left: 100%;
+    animation: about-ticker-scroll 24s linear infinite;
+  }
+}
+
+@keyframes about-ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
   }
 }

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Target, Heart } from 'lucide-react';
-import aboutSchoolImage from '../../image/Screenshot 2026-05-08 005242.png';
+import aboutSchoolImage from '../../image/directer picture.png';
 export function About() {
   return (
     <div className="pt-10 pb-16 md:pb-24">
@@ -21,6 +21,15 @@ export function About() {
             
             About Us
           </motion.h1>
+          <div className="overflow-hidden rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-3">
+            <div className="about-ticker whitespace-nowrap text-sm md:text-base font-semibold tracking-wide">
+              <span className="mx-8">TMS Family</span>
+              <span className="mx-8">ٹی ایم ایس فیملی کے بانی حاجی فخر الاسلام (مرحوم)</span>
+              <span className="mx-8">وہ ایک دیندار شخصیت اور ریٹائرڈ آرمی آفیسر تھے</span>
+              <span className="mx-8">ہمارا مقصد بہترین تعلیم، اچھے اخلاق، اور بہترین انسان تیار کرنا ہے</span>
+              <span className="mx-8">ہماری کوشش ہے کہ طلبہ کو بہترین دنیا کے ساتھ بہترین آخرت بھی دی جائے</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -46,22 +55,24 @@ export function About() {
               TMS Family
             </p>
             <h2 className="text-2xl md:text-4xl leading-[2.2] text-slate-900 mb-6">
-              TMS Family ke Founder Haji Fakhrul Islam (Late) thay. Woh Islamian
-              aur retired Army officer thay jo Dubai mein bhi khidmat anjaam
-              dete rahe.
+              ٹی ایم ایس فیملی کے بانی حاجی فخر الاسلام (مرحوم) تھے۔
             </h2>
             <div className="mx-auto max-w-3xl text-lg md:text-2xl leading-[2.2] text-slate-700 space-y-5">
               <p>
-                Mera maqsad behtareen taleem ke sath behtareen ikhlaq aur
-                behtareen insaan banana hai.
+                وہ ایک دیندار شخصیت اور ریٹائرڈ آرمی آفیسر تھے، جنہوں نے دبئی
+                میں بھی اپنی خدمات انجام دیں۔
               </p>
               <p>
-                Mera maqsad sirf paisa kamana nahi, balkeh ikhlaas aur achi
-                soch hasil karna hai.
+                ہمارا مقصد صرف بہترین تعلیم دینا نہیں بلکہ اچھے اخلاق اور
+                بہترین انسان تیار کرنا ہے۔
               </p>
               <p>
-                Mera maqsad behtareen dunya ke sath behtareen akhirat bhi hasil
-                karna hai.
+                ہم صرف پیسہ کمانے پر یقین نہیں رکھتے بلکہ اخلاص، اچھی سوچ اور
+                بہترین کردار کو اصل کامیابی سمجھتے ہیں۔
+              </p>
+              <p>
+                ہماری کوشش ہے کہ طلبہ کو بہترین دنیا کے ساتھ بہترین آخرت کی
+                بھی تیاری دی جائے۔
               </p>
             </div>
           </motion.div>
@@ -133,7 +144,7 @@ export function About() {
             <div className="lg:w-2/5 relative min-h-[420px] bg-slate-200">
               <img
                 src={aboutSchoolImage}
-                alt="School Building"
+                alt="Director"
                 className="absolute inset-0 w-full h-full object-cover" />
             </div>
             <div className="lg:w-3/5 p-10 md:p-16">
@@ -147,23 +158,20 @@ export function About() {
 
               <div className="prose prose-lg text-slate-600 font-serif">
                 <p>
-                  Education qaumon ki tarraqi aur akhlaq ki bunyaad hoti hai.
-                  TMS mein hum aise talaba tayyar karte hain jo ilm ke sath
-                  akhlaq, discipline, aur deen se bhi mazboot hon.
+                  ٹی ایم ایس میں ہم چاہتے ہیں کہ ہر بچہ علم کے ساتھ سچائی،
+                  ادب، اور اچھے کردار میں بھی مضبوط ہو۔
                 </p>
                 <p>
-                  Humara yaqeen hai ke taleem sirf kitabon tak mehdood nahi hoti.
-                  Asal taleem wo hai jo soch, mehnat, ehtaram aur zimmedari ko
-                  zindagi ka hissa banaye.
+                  ہماری کوشش ہے کہ تعلیم کو صرف کتابوں تک محدود نہ رکھا جائے
+                  بلکہ اسے زندگی کی عملی تربیت بنایا جائے۔
                 </p>
                 <p>
-                  Parents aur teachers ka sath mil kar kaam karna bachon ki
-                  kamyabi ka raaz hai. Safai, ehtaram, aur ache aadab humari
-                  zindagi ka hissa hain.
+                  والدین اور اساتذہ کا ساتھ بچوں کی کامیابی کی بنیاد ہے۔
+                  صفائی، احترام اور اچھے آداب ہماری تربیت کا حصہ ہیں۔
                 </p>
                 <p>
-                  Humari koshish hai ke har bacha behtareen taleem, behtareen
-                  akhlaq, aur behtareen mustaqbil hasil kare.
+                  ہم چاہتے ہیں کہ ہر طالب علم بہترین دنیا کے ساتھ بہترین
+                  آخرت کی تیاری بھی کر سکے۔
                 </p>
               </div>
             </div>
