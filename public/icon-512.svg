@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="250" fill="#1c7a43" />
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#d6b46d" stroke-width="7" stroke-dasharray="17 10" />
+  <circle cx="256" cy="256" r="176" fill="#ffffff" stroke="#d6b46d" stroke-width="5" />
+  <circle cx="256" cy="256" r="134" fill="#ffffff" stroke="#ece2b3" stroke-width="3" />
+  <path d="M126 75c17-12 34-17 49-17 13 0 23 4 31 12 8 8 18 12 30 12 11 0 20-4 29-12 8-8 19-12 32-12 15 0 32 5 49 17" fill="none" stroke="#d6b46d" stroke-width="8" stroke-linecap="round" />
+  <path d="M406 81c16 6 29 15 36 26" fill="none" stroke="#d6b46d" stroke-width="8" stroke-linecap="round" />
+  <path d="M126 437c17 12 34 17 49 17 13 0 23-4 31-12 8-8 18-12 30-12 11 0 20 4 29 12 8 8 19 12 32 12 15 0 32-5 49-17" fill="none" stroke="#d6b46d" stroke-width="8" stroke-linecap="round" />
+  <path d="M387 166c25 12 43 28 51 50" fill="none" stroke="#d6b46d" stroke-width="8" stroke-linecap="round" />
+  <path d="M291 295h-38l-35-72 34-29h44l34 29-39 72z" fill="#d43a2f" stroke="#b11f19" stroke-width="3" />
+  <path d="M256 176c-6 15-11 26-11 40v53" stroke="#b11f19" stroke-width="11" fill="none" stroke-linecap="round" />
+  <path d="M256 176c6 15 11 26 11 40v53" stroke="#b11f19" stroke-width="11" fill="none" stroke-linecap="round" />
+  <path d="M196 192h120" stroke="#d6b46d" stroke-width="6" />
+  <rect x="178" y="206" width="156" height="24" rx="5" fill="#2d2267" />
+  <text x="256" y="224" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="Arial, sans-serif">ENTER TO LEARN</text>
+  <rect x="178" y="346" width="156" height="24" rx="5" fill="#2d2267" />
+  <text x="256" y="364" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" font-family="Arial, sans-serif">LEAVE TO SERVE</text>
+</svg>

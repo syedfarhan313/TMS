@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isCampusUser() {
+      return isSignedIn();
+    }
+
+    match /admissions/{document=**} {
+      allow read: if isSignedIn();
+      allow create: if true;
+      allow update, delete: if isCampusUser();
+    }
+
+    match /students/{document=**} {
+      allow read, write: if isCampusUser();
+    }
+
+    match /teachers/{document=**} {
+      allow read, write: if isCampusUser();
+    }
+
+    match /classes/{document=**} {
+      allow read, write: if isCampusUser();
+    }
+
+    match /news/{document=**} {
+      allow read, write: if isCampusUser();
+    }
+
+    match /transactions/{document=**} {
+      allow read, write: if isCampusUser();
+    }
+
+    match /settings/{document=**} {
+      allow read, write: if isCampusUser();
+    }
+  }
+}
