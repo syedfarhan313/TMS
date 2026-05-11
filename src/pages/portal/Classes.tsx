@@ -43,6 +43,7 @@ export function Classes() {
     const map = new Map<string, ClassRow>();
     students.forEach((student) => {
       const current = map.get(student.class) || {
+        id: `auto-${student.class}-${Math.random()}`,
         name: student.class,
         students: 0,
         teachers: [],
@@ -64,6 +65,7 @@ export function Classes() {
       const teacherClasses = teacher.classes.split(',').map((c) => c.trim());
       teacherClasses.forEach((cls) => {
         const current = map.get(cls) || {
+          id: `auto-${cls}-${Math.random()}`,
           name: cls,
           students: 0,
           teachers: [],
@@ -123,6 +125,7 @@ export function Classes() {
     e.preventDefault();
     if (!form.name.trim()) return;
     const nextRow: ClassRow = {
+      id: `local-${form.name}-${Date.now()}`,
       name: form.name.trim(),
       students: Number(form.students) || 0,
       teachers: form.teacher.trim() ? [form.teacher.trim()] : [],
@@ -157,6 +160,21 @@ export function Classes() {
     if (!confirmed) return;
 
     try {
+      // Check if it's an auto-generated class, local class, or database class
+      if (classId.startsWith('auto-')) {
+        // For auto-generated classes (from students/teachers), just remove from display
+        toast.info(`Class "${className}" is auto-generated and will reappear when students are added`);
+        return;
+      }
+
+      if (classId.startsWith('local-')) {
+        // For local classes (added through form but not in DB), just remove from state
+        setClassRows((prev) => prev.filter((row) => row.id !== classId));
+        toast.success(`Class "${className}" deleted successfully`);
+        return;
+      }
+
+      // For database classes (from Firestore), delete from Firebase
       const db = getCampusFirestore((campusId || 'muhammad') as 'muhammad' | 'ayesha' | 'baitul');
       if (!db) return;
 
@@ -249,16 +267,14 @@ export function Classes() {
               </div>
             </div>
 
-            {cls.id && (
-              <div className="mt-4 pt-4 border-t border-slate-100">
-                <button
-                  onClick={() => handleDeleteClass(cls.id!, cls.name)}
-                  className="w-full flex items-center justify-center gap-2 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium text-sm"
-                >
-                  <Trash2 size={16} /> Delete Class
-                </button>
-              </div>
-            )}
+            <div className="mt-4 pt-4 border-t border-slate-100">
+              <button
+                onClick={() => handleDeleteClass(cls.id || `class-${cls.name}`, cls.name)}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium text-sm"
+              >
+                <Trash2 size={16} /> Delete Class
+              </button>
+            </div>
           </div>
         ))}
       </div>
