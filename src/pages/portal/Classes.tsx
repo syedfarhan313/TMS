@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Layers3, Plus, X, Users, GraduationCap, Building2 } from 'lucide-react';
+import { Layers3, Plus, X, Users, GraduationCap, Building2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp } from 'firebase/firestore';
+import { addDoc, collection, onSnapshot, orderBy, query, serverTimestamp, deleteDoc, doc } from 'firebase/firestore';
 import { getCampusFirestore } from '../../lib/firebase';
 
 type ClassRow = {
@@ -12,6 +12,7 @@ type ClassRow = {
   teachers: string[];
   campuses: string[];
   feePerStudent: number;
+  id?: string;
 };
 
 const campusLabel: Record<string, string> = {
@@ -91,6 +92,7 @@ export function Classes() {
       const remoteRows = snapshot.docs.map((doc) => {
         const data = doc.data() as Partial<ClassRow> & { campuses?: string[] };
         return {
+          id: doc.id,
           name: data.name || doc.id,
           students: Number(data.students) || 0,
           teachers: Array.isArray(data.teachers) ? data.teachers : [],
@@ -148,6 +150,23 @@ export function Classes() {
       campus: campusId || 'muhammad',
     });
     setIsAddOpen(false);
+  };
+
+  const handleDeleteClass = async (classId: string, className: string) => {
+    const confirmed = window.confirm(`Are you sure you want to delete the class "${className}"?`);
+    if (!confirmed) return;
+
+    try {
+      const db = getCampusFirestore((campusId || 'muhammad') as 'muhammad' | 'ayesha' | 'baitul');
+      if (!db) return;
+
+      await deleteDoc(doc(db, 'classes', classId));
+      setClassRows((prev) => prev.filter((row) => row.id !== classId));
+      toast.success(`Class "${className}" deleted successfully`);
+    } catch (error) {
+      toast.error('Failed to delete class');
+      console.error('Delete error:', error);
+    }
   };
 
   return (
@@ -229,6 +248,17 @@ export function Classes() {
                 )}
               </div>
             </div>
+
+            {cls.id && (
+              <div className="mt-4 pt-4 border-t border-slate-100">
+                <button
+                  onClick={() => handleDeleteClass(cls.id!, cls.name)}
+                  className="w-full flex items-center justify-center gap-2 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors font-medium text-sm"
+                >
+                  <Trash2 size={16} /> Delete Class
+                </button>
+              </div>
+            )}
           </div>
         ))}
       </div>

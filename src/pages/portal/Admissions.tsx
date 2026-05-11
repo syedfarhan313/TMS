@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { ClipboardList, Users, GraduationCap, CalendarDays, Building2, ArrowLeft, Download, Printer } from 'lucide-react';
+import { ClipboardList, Users, GraduationCap, CalendarDays, Building2, ArrowLeft, Download, Printer, Trash2 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { toast } from 'sonner';
-import { collection, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { collection, onSnapshot, orderBy, query, deleteDoc, doc } from 'firebase/firestore';
 import { getCampusFirestore } from '../../lib/firebase';
 
 type AdmissionRecord = {
@@ -199,6 +199,26 @@ export function Admissions() {
     URL.revokeObjectURL(url);
   };
 
+  const handleDeleteAdmission = async (recordId: string, studentName: string) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete the admission record for "${studentName}"? This action cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    try {
+      const db = getCampusFirestore((campusId || 'muhammad') as 'muhammad' | 'ayesha' | 'baitul');
+      if (!db) return;
+
+      await deleteDoc(doc(db, 'admissions', recordId));
+      setRecords((prev) => prev.filter((r) => r.id !== recordId));
+      setSelectedRecord(null);
+      toast.success(`Admission record for "${studentName}" deleted successfully`);
+    } catch (error) {
+      toast.error('Failed to delete admission record');
+      console.error('Delete error:', error);
+    }
+  };
+
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div>
@@ -341,6 +361,7 @@ export function Admissions() {
                   <th className="p-4 font-medium">Campus</th>
                   <th className="p-4 font-medium">Phone</th>
                   <th className="p-4 font-medium">Submitted</th>
+                  <th className="p-4 font-medium">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -364,6 +385,17 @@ export function Admissions() {
                       <td className="p-4 text-slate-600 flex items-center gap-2">
                         <CalendarDays size={14} />
                         {new Date(record.submittedAt).toLocaleString()}
+                      </td>
+                      <td className="p-4">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteAdmission(record.id || '', record.studentName);
+                          }}
+                          className="flex items-center gap-1 px-2 py-1 text-red-600 hover:bg-red-50 rounded transition-colors text-sm font-medium"
+                        >
+                          <Trash2 size={14} /> Delete
+                        </button>
                       </td>
                     </tr>
                   ))
