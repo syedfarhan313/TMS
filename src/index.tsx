@@ -3,13 +3,26 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // Ignore registration failures in unsupported or local-only contexts.
+const clearOldAppShell = () => {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      registrations.forEach((registration) => {
+        void registration.unregister();
+      });
     });
-  });
-}
+  }
+
+  if ("caches" in window) {
+    caches.keys().then((keys) => {
+      keys.forEach((key) => {
+        void caches.delete(key);
+      });
+    });
+  }
+};
+
+clearOldAppShell();
+window.addEventListener("load", clearOldAppShell);
 
 const rootElement = document.getElementById("root");
 

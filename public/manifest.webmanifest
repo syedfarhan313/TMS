@@ -1,7 +1,7 @@
 {
-  "name": "TMS School",
+  "name": "Tordher Model School",
   "short_name": "TMS",
-  "description": "TMS School app for admissions, portal access, and campus management.",
+  "description": "Tordher Model School app for admissions, portal access, and campus management.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

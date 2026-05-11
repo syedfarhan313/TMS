@@ -21,15 +21,6 @@ export function About() {
             
             About Us
           </motion.h1>
-          <div className="overflow-hidden rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-4 py-3">
-            <div className="about-ticker whitespace-nowrap text-sm md:text-base font-semibold tracking-wide">
-              <span className="mx-8">TMS Family</span>
-              <span className="mx-8">ٹی ایم ایس فیملی کے بانی حاجی فخر الاسلام (مرحوم)</span>
-              <span className="mx-8">وہ ایک دیندار شخصیت اور ریٹائرڈ آرمی آفیسر تھے</span>
-              <span className="mx-8">ہمارا مقصد بہترین تعلیم، اچھے اخلاق، اور بہترین انسان تیار کرنا ہے</span>
-              <span className="mx-8">ہماری کوشش ہے کہ طلبہ کو بہترین دنیا کے ساتھ بہترین آخرت بھی دی جائے</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -51,9 +42,6 @@ export function About() {
             style={{
               fontFamily: '"Noto Nastaliq Urdu", "Noto Naskh Arabic", serif'
             }}>
-            <p className="text-xs font-bold tracking-[0.35em] text-primary-600 uppercase mb-4">
-              TMS Family
-            </p>
             <h2 className="text-2xl md:text-4xl leading-[2.2] text-slate-900 mb-6">
               ٹی ایم ایس فیملی کے بانی حاجی فخر الاسلام (مرحوم) تھے۔
             </h2>

@@ -12,18 +12,66 @@
   html {
     font-family: 'EB Garamond', serif;
     scroll-behavior: smooth;
+    font-size: 18px;
   }
   body {
-    @apply bg-slate-50 text-slate-900;
+    @apply bg-slate-50 text-slate-900 text-lg;
   }
   h1, h2, h3, h4, h5, h6 {
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
+  
+  h1 {
+    @apply text-5xl md:text-7xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-5xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+  
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+  
+  h5 {
+    @apply text-lg md:text-xl;
+  }
+  
+  h6 {
+    @apply text-base md:text-lg;
+  }
+  
+  p {
+    @apply text-lg;
+  }
+  
   main p {
     text-align: justify;
     text-justify: inter-word;
     hyphens: auto;
+  }
+
+  /* Urdu and Arabic text support */
+  [dir="rtl"] body,
+  [dir="rtl"] * {
+    font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', 'EB Garamond', serif;
+  }
+
+  [dir="rtl"] p,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6,
+  [dir="rtl"] span,
+  [dir="rtl"] div {
+    font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', sans-serif;
   }
 }
 @layer utilities {
@@ -35,6 +83,109 @@
     display: inline-block;
     padding-left: 100%;
     animation: about-ticker-scroll 24s linear infinite;
+  }
+
+  /* RTL Support for Urdu and other RTL languages */
+  [dir="rtl"] {
+    direction: rtl;
+    unicode-bidi: embed;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6,
+  [dir="rtl"] p,
+  [dir="rtl"] span,
+  [dir="rtl"] li {
+    text-align: right;
+    unicode-bidi: plaintext;
+  }
+
+  [dir="rtl"] ul,
+  [dir="rtl"] ol {
+    margin-right: 1rem;
+    margin-left: 0;
+    padding-right: 1.25rem;
+    padding-left: 0;
+  }
+
+  [dir="rtl"] input[type="text"],
+  [dir="rtl"] input[type="email"],
+  [dir="rtl"] input[type="password"],
+  [dir="rtl"] input[type="search"],
+  [dir="rtl"] textarea,
+  [dir="rtl"] select {
+    text-align: right;
+    direction: rtl;
+  }
+
+  [dir="rtl"] label {
+    text-align: right;
+    display: block;
+  }
+
+  [dir="rtl"] .text-left {
+    text-align: right !important;
+  }
+
+  [dir="rtl"] .text-right {
+    text-align: left !important;
+  }
+
+  [dir="rtl"] .ml-auto {
+    margin-right: auto;
+    margin-left: 0;
+  }
+
+  [dir="rtl"] .mr-auto {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  /* RTL specific spacing adjustments */
+  [dir="rtl"] .flex-row-reverse {
+    flex-direction: row;
+  }
+
+  [dir="rtl"] .flex-row {
+    flex-direction: row-reverse;
+  }
+
+  /* Ensures proper text wrapping and overflow for RTL */
+  [dir="rtl"] p,
+  [dir="rtl"] span,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3 {
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
+
+  /* Modal and popup RTL support */
+  [dir="rtl"] .modal-content,
+  [dir="rtl"] [role="dialog"] {
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* Button alignment for RTL */
+  [dir="rtl"] button {
+    text-align: center;
+  }
+
+  /* Grid and flex containers in RTL */
+  [dir="rtl"] .grid-cols-2,
+  [dir="rtl"] .grid-cols-3 {
+    direction: rtl;
+  }
+
+  /* Ensures proper bidi algorithm handling */
+  [dir="rtl"] .relative {
+    direction: rtl;
   }
 }
 

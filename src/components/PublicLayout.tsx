@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SchoolLogo } from './SchoolLogo';
+import { Seo } from './Seo';
 import { socialLinks } from '../data/siteContent';
 const navLinks = [
 {
@@ -80,6 +81,7 @@ export function PublicLayout() {
   }, [location.pathname]);
   return (
     <div className="min-h-screen flex flex-col font-garamond">
+      <Seo />
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'glass py-2' : 'bg-transparent py-3'}`}>
         
@@ -372,7 +374,7 @@ export function PublicLayout() {
           </div>
           <div className="border-t border-primary-800 mt-12 pt-8 text-center text-primary-300 text-sm">
             <p>
-              &copy; {new Date().getFullYear()} TMS Schooling System. All rights
+              &copy; {new Date().getFullYear()} Tordher Model School. All rights
               reserved.
             </p>
             <p className="mt-2">

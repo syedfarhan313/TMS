@@ -1,7 +1,25 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, Building2, Copy, CheckCircle2 } from 'lucide-react';
+import { toast } from 'sonner';
 export function Contact() {
+  const [copiedField, setCopiedField] = React.useState<string | null>(null);
+
+  const bankDetails = [
+    { label: 'Bank Name', value: 'HBL', key: 'bank' },
+    { label: 'Account Title', value: 'ZAHOOR UL ISLAM', key: 'title' },
+    { label: 'Account Number', value: '02487900190803', key: 'account' },
+    { label: 'IBAN', value: 'PK43HABB0002487900190803', key: 'iban' },
+    { label: 'Branch', value: 'TORDHER', key: 'branch' }
+  ];
+
+  const handleCopy = (value: string, field: string) => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    toast.success('Copied to clipboard!');
+    setTimeout(() => setCopiedField(null), 2000);
+  };
+
   return (
     <div className="pt-10 pb-16 md:pb-24">
       <div className="bg-primary-900 text-white py-16 md:py-20 mb-12 md:mb-16">
@@ -81,7 +99,7 @@ export function Contact() {
               </div>
               <div className="aspect-[16/10] w-full">
                 <iframe
-                  title="TMS School location"
+                  title="Tordher Model School location"
                   src="https://www.google.com/maps?q=Swabi,%20Khyber%20Pakhtunkhwa&output=embed"
                   className="w-full h-full border-0"
                   loading="lazy"
@@ -89,6 +107,61 @@ export function Contact() {
                 />
               </div>
             </div>
+
+            {/* Bank Account Details */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-gradient-to-br from-primary-50 to-accent-50 rounded-3xl shadow-lg border border-primary-200 overflow-hidden mt-12">
+              <div className="p-6 border-b border-primary-200 bg-white flex items-center gap-3">
+                <div className="bg-primary-600 p-3 rounded-2xl text-white">
+                  <Building2 size={24} />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900 text-lg">
+                    Bank Account Details
+                  </h3>
+                  <p className="text-slate-500 text-sm">
+                    For Fee Payment & Donations
+                  </p>
+                </div>
+              </div>
+              <div className="p-8">
+                <div className="space-y-4">
+                  {bankDetails.map((detail) => (
+                    <motion.div
+                      key={detail.key}
+                      whileHover={{ x: 4 }}
+                      className="flex items-center justify-between p-4 bg-white rounded-2xl border border-primary-100 hover:shadow-md transition-all cursor-pointer group"
+                      onClick={() => handleCopy(detail.value, detail.key)}>
+                      <div>
+                        <p className="text-xs font-semibold text-primary-600 uppercase tracking-wide mb-1">
+                          {detail.label}
+                        </p>
+                        <p className="text-lg font-bold text-slate-900 break-all">
+                          {detail.value}
+                        </p>
+                      </div>
+                      <div className="ml-4 flex-shrink-0">
+                        {copiedField === detail.key ? (
+                          <div className="bg-green-100 p-3 rounded-xl text-green-600">
+                            <CheckCircle2 size={20} />
+                          </div>
+                        ) : (
+                          <div className="bg-primary-100 p-3 rounded-xl text-primary-600 group-hover:bg-primary-200 transition-colors">
+                            <Copy size={20} />
+                          </div>
+                        )}
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+                <p className="text-center text-sm text-slate-600 mt-6 pt-6 border-t border-primary-100">
+                  Click on any field to copy to clipboard
+                </p>
+              </div>
+            </motion.div>
           </div>
 
           {/* Contact Form */}
@@ -164,6 +237,6 @@ export function Contact() {
           </div>
         </div>
       </div>
-    </div>);
-
+    </div>
+  );
 }

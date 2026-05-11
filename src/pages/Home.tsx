@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import muhammadCampusImage from '../../image/Screenshot 2026-05-08 005242.png';
+import ayeshaCampusImage from '../../image/Screenshot 2026-05-08 010858.png';
 import baitulHuffazImage from '../../bait ul hifz/Screenshot 2026-05-08 010642.png';
 import schoolBuildingImage from '../../image/Screenshot 2026-05-08 005242.png';
 import { androidDownloadCard } from '../data/siteContent';
@@ -100,10 +101,10 @@ export function Home() {
     <meta charset="utf-8" />
     <meta http-equiv="refresh" content="0; url=${appUrl}" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TMS School</title>
+    <title>Tordher Model School</title>
   </head>
   <body>
-    <p>Opening TMS School...</p>
+    <p>Opening Tordher Model School...</p>
     <p>If this does not redirect, visit ${appUrl} manually.</p>
   </body>
 </html>`;
@@ -373,7 +374,7 @@ export function Home() {
             {
               name: 'Ayesha Siddiqua Campus',
               desc: 'Dedicated Girls Campus',
-              img: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+              img: ayeshaCampusImage
             },
             {
               name: 'Baitul Huffaz Campus',

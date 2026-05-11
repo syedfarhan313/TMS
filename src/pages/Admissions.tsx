@@ -18,8 +18,7 @@ import {
   Save,
   Printer,
   Download,
-  ChevronLeft,
-  CheckCircle2 } from
+  ChevronLeft } from
 'lucide-react';
 import { toast } from 'sonner';
 import { getCampusFirestore } from '../lib/firebase';

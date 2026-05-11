@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Users, BookOpen, Star } from 'lucide-react';
 import muhammadCampusImage from '../../image/Screenshot 2026-05-08 005242.png';
+import ayeshaCampusImage from '../../image/Screenshot 2026-05-08 010858.png';
 import baitulHuffazImage from '../../bait ul hifz/Screenshot 2026-05-08 010642.png';
 const campuses = [
 {
@@ -25,8 +26,7 @@ const campuses = [
   name: 'Ayesha Siddiqua Campus',
   subtitle: 'Girls Campus',
   established: '2005',
-  image:
-  'https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+  image: ayeshaCampusImage,
   description:
   'A dedicated campus providing a secure and empowering environment for female students to excel in both academics and extracurricular activities.',
   facilities: [
